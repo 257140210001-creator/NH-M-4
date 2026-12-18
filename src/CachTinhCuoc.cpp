@@ -43,7 +43,7 @@ std::unique_ptr<CachTinhCuoc> chonCachTinhCuoc(int luaChon) {
     }
 }
 
-// ĐỖ HIỀN LINH – Đổi đối tượng Strategy; đơn đã bắt đầu giao giữ cước cũ.
+// Đổi đối tượng Strategy; đơn đã bắt đầu giao giữ cước cũ.
 void QuanLyGiaoHang::doiCachTinhCuoc() {
     int luaChon;
     std::cout << "1. Can nang  2. Khoang cach  3. Khoi luong quy doi\n";
