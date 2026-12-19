@@ -3,8 +3,8 @@
 #include <memory>
 #include <string>
 
-// NGUYỄN THỊ NGỌC HÀ – Dữ liệu khách, đơn hàng, cây kế thừa và Factory.
-// VŨ HUYỀN TRANG – Trạng thái, gán mã shipper và quy tắc chuyển trạng thái.
+// Dữ liệu khách, đơn hàng, cây kế thừa và Factory.
+// Trạng thái, gán mã shipper và quy tắc chuyển trạng thái.
 enum class TrangThai { Moi = 1, DangGiao, DaGiao, Huy };
 
 class KhachHang {
@@ -13,7 +13,7 @@ private:
     std::string dienThoai;
 public:
     KhachHang(const std::string& ten, const std::string& so);
-    friend std::ostream& operator<<(std::ostream& ra, const KhachHang& khach);
+    std::string thongTinHienThi() const;
 };
 
 struct ThongTinDon {
