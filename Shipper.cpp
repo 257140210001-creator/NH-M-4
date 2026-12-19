@@ -37,6 +37,7 @@ void QuanLyGiaoHang::khoiTaoShipper() {
     danhSachShipper.push_back(std::make_unique<ShipperXeMay>(3, "Huy"));
 }
 
+// Đơn mới có thể được gán hoặc đổi shipper.
 bool DonHang::ganShipper(int ma) {
     if (trangThai != TrangThai::Moi || ma <= 0) {
         return false;
@@ -45,6 +46,7 @@ bool DonHang::ganShipper(int ma) {
     return true;
 }
 
+// Đây là nơi duy nhất cho phép đổi trạng thái.
 bool DonHang::chuyenTrangThai(TrangThai moi, const CachTinhCuoc& cach) {
     if (trangThai == TrangThai::Moi && moi == TrangThai::DangGiao
         && maShipper != 0) {
@@ -60,15 +62,6 @@ bool DonHang::chuyenTrangThai(TrangThai moi, const CachTinhCuoc& cach) {
     return true;
 }
 
-DonHang* QuanLyGiaoHang::timDon(int ma) const {
-    for (const auto& don : danhSachDon) {
-        if (don->layMa() == ma) {
-            return don.get();
-        }
-    }
-    return nullptr;
-}
-
 const Shipper* QuanLyGiaoHang::timShipper(int ma) const {
     for (const auto& shipper : danhSachShipper) {
         if (shipper->layMa() == ma) {
@@ -76,18 +69,6 @@ const Shipper* QuanLyGiaoHang::timShipper(int ma) const {
         }
     }
     return nullptr;
-}
-
-DonHang* QuanLyGiaoHang::nhapMaVaTimDon() const {
-    int maDon;
-    if (!docSoNguyen("Ma don: ", 1, std::numeric_limits<int>::max(), maDon)) {
-        return nullptr;
-    }
-    DonHang* don = timDon(maDon);
-    if (don == nullptr) {
-        std::cout << "Loi: khong tim thay don.\n";
-    }
-    return don;
 }
 
 void QuanLyGiaoHang::phanCongShipper() {
@@ -102,7 +83,11 @@ void QuanLyGiaoHang::phanCongShipper() {
 
     for (const auto& shipper : danhSachShipper) {
         std::cout << shipper->layMa() << ". " << shipper->layTen()
-                  << " (" << shipper->loaiXe() << ")\n";
+                  << " (" << shipper->loaiXe() << ")";
+        if (!shipper->coTheNhan(*don)) {
+            std::cout << " - khong phu hop";
+        }
+        std::cout << "\n";
     }
     int ma;
     if (!docSoNguyen("Ma shipper: ", 1, std::numeric_limits<int>::max(), ma)) {
@@ -133,19 +118,16 @@ void QuanLyGiaoHang::capNhatTrangThai() {
         return;
     }
     TrangThai trangThaiMoi = static_cast<TrangThai>(luaChon);
+    if (trangThaiMoi == TrangThai::DangGiao
+        && don->layTrangThai() == TrangThai::Moi && don->layMaShipper() == 0) {
+        std::cout << "Loi: can phan cong shipper truoc khi giao.\n";
+        return;
+    }
     if (!don->chuyenTrangThai(trangThaiMoi, *cachTinhCuoc)) {
-        std::cout << "Loi: chuyen trang thai khong hop le. "
-                  << "Don Moi can co shipper truoc khi bat dau giao.\n";
+        std::cout << "Loi: chuyen trang thai khong hop le.\n";
         return;
     }
     std::cout << "Da cap nhat trang thai.\n";
-}
-
-void QuanLyGiaoHang::traCuuDon() const {
-    const DonHang* don = nhapMaVaTimDon();
-    if (don != nullptr) {
-        don->in(std::cout, *cachTinhCuoc);
-    }
 }
 
 void QuanLyGiaoHang::inThongKeShipper() const {
@@ -162,27 +144,6 @@ void QuanLyGiaoHang::inThongKeShipper() const {
         long long thuNhap = soDonDaGiao * 10000LL;
         std::cout << shipper->layTen() << " (" << shipper->loaiXe() << "): "
                   << soDonDaGiao << " don da giao, " << thuNhap << " VND\n";
-    }
-}
-
-void QuanLyGiaoHang::inThongKeDichVu() const {
-    std::cout << "\nTHEO DICH VU\n";
-    const std::string cacDichVu[] = {"Thuong", "Nhanh", "Hoa toc", "Cong kenh"};
-    for (const auto& dichVu : cacDichVu) {
-        int tongSoDon = 0;
-        int soDonDaGiao = 0;
-        long long doanhThu = 0;
-        for (const auto& don : danhSachDon) {
-            if (dichVu == don->tenDichVu()) {
-                ++tongSoDon;
-                if (don->layTrangThai() == TrangThai::DaGiao) {
-                    ++soDonDaGiao;
-                    doanhThu += don->cuocHienThi(*cachTinhCuoc);
-                }
-            }
-        }
-        std::cout << dichVu << ": " << tongSoDon << " don, "
-                  << soDonDaGiao << " don da giao, " << doanhThu << " VND\n";
     }
 }
 
