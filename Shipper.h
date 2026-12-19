@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-// VŨ HUYỀN TRANG – Cây kế thừa shipper, xét khả năng nhận đơn bằng hàm ảo.
+// Cây kế thừa shipper, xét khả năng nhận đơn bằng hàm ảo.
 class DonHang;
 
 class Shipper {
