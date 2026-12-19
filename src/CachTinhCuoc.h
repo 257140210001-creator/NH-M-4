@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 
-// ĐỖ HIỀN LINH – Strategy để đổi cách tính cước trong lúc chạy.
+// Strategy để đổi cách tính cước trong lúc chạy.
 class DonHang;
 
 class CachTinhCuoc {
