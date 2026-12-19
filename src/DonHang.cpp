@@ -2,6 +2,12 @@
 #include "CachTinhCuoc.h"
 
 namespace {
+    // Thời gian giao dự kiến theo dịch vụ, tính bằng phút.
+    constexpr int PHUT_THUONG = 60;
+    constexpr int PHUT_NHANH = 40;
+    constexpr int PHUT_HOA_TOC = 20;
+    constexpr int PHUT_CONG_KENH = 90;
+
     constexpr int PHU_PHI_NHANH = 10000;
     // Hỏa tốc cộng thêm vào cước nhanh, tổng phụ phí là 25.000 đồng.
     constexpr int THEM_HOA_TOC = 15000;
@@ -20,7 +26,7 @@ long long DonThuong::tinhCuoc(const CachTinhCuoc& cach) const {
 }
 
 int DonThuong::thoiGianDuKien() const {
-    return 60;
+    return PHUT_THUONG;
 }
 
 const char* DonThuong::tenDichVu() const { return "Thuong"; }
@@ -32,7 +38,7 @@ long long DonNhanh::tinhCuoc(const CachTinhCuoc& cach) const {
 }
 
 int DonNhanh::thoiGianDuKien() const {
-    return 40;
+    return PHUT_NHANH;
 }
 
 const char* DonNhanh::tenDichVu() const { return "Nhanh"; }
@@ -44,7 +50,7 @@ long long DonHoaToc::tinhCuoc(const CachTinhCuoc& cach) const {
 }
 
 int DonHoaToc::thoiGianDuKien() const {
-    return 20;
+    return PHUT_HOA_TOC;
 }
 
 const char* DonHoaToc::tenDichVu() const { return "Hoa toc"; }
@@ -56,7 +62,7 @@ long long DonCongKenh::tinhCuoc(const CachTinhCuoc& cach) const {
 }
 
 int DonCongKenh::thoiGianDuKien() const {
-    return 90;
+    return PHUT_CONG_KENH;
 }
 
 const char* DonCongKenh::tenDichVu() const { return "Cong kenh"; }
