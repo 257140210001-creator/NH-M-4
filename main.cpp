@@ -1,4 +1,5 @@
 // LÊ NGUYỄN HOÀI AN (nhóm trưởng) – Menu, nhập liệu và tích hợp.
+// Hiển thị menu và điều phối các chức năng của chương trình.
 #include "QuanLyGiaoHang.h"
 #include "NhapLieu.h"
 #include <iostream>
@@ -40,3 +41,4 @@ int main() {
     }
     return 0;
 }
+
