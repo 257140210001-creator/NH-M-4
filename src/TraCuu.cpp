@@ -82,6 +82,7 @@ void QuanLyGiaoHang::traCuuDon() const {
 
 void QuanLyGiaoHang::inThongKeDichVu() const {
     std::cout << "\nTHEO DICH VU\n";
+    std::cout << "Doanh thu chi tinh tren cac don da giao.\n";
     const std::string cacDichVu[] = {"Thuong", "Nhanh", "Hoa toc", "Cong kenh"};
     for (const auto& dichVu : cacDichVu) {
         int tongSoDon = 0;
@@ -100,4 +101,3 @@ void QuanLyGiaoHang::inThongKeDichVu() const {
                   << soDonDaGiao << " don da giao, " << doanhThu << " VND\n";
     }
 }
-
