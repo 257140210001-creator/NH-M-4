@@ -31,3 +31,4 @@ public:
     bool coTheNhan(const DonHang& don) const override;
     const char* loaiXe() const override;
 };
+
