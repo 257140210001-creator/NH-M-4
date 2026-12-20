@@ -45,6 +45,8 @@ std::unique_ptr<CachTinhCuoc> chonCachTinhCuoc(int luaChon) {
 
 // Đổi đối tượng Strategy; đơn đã bắt đầu giao giữ cước cũ.
 void QuanLyGiaoHang::doiCachTinhCuoc() {
+    std::cout << "Cach tinh hien tai: " << cachTinhCuoc->ten() << '\n';
+    std::cout << "Chi ap dung cho don Moi. Don dang giao va da giao giu cuoc da chot.\n";
     int luaChon;
     std::cout << "1. Can nang  2. Khoang cach  3. Khoi luong quy doi\n";
     if (!docSoNguyen("Cach tinh cuoc: ", 1, 3, luaChon)) {
