@@ -12,7 +12,15 @@ bool docSoNguyen(const char* loiNhac, int min, int max, int& giaTri) {
     std::istringstream duLieu(dong);
     int so;
     char kyTuDu;
-    if (!(duLieu >> so) || (duLieu >> kyTuDu) || so < min || so > max) {
+    if (!(duLieu >> so)) {
+        std::cout << "Loi: can nhap mot so hop le.\n";
+        return false;
+    }
+    if (duLieu >> kyTuDu) {
+        std::cout << "Loi: co ky tu thua sau so.\n";
+        return false;
+    }
+    if (so < min || so > max) {
         std::cout << "Loi: nhap so nguyen tu " << min << " den " << max << ".\n";
         return false;
     }
@@ -29,8 +37,15 @@ bool docSoThuc(const char* loiNhac, double min, double max, double& giaTri) {
     std::istringstream duLieu(dong);
     double so;
     char kyTuDu;
-    if (!(duLieu >> so) || (duLieu >> kyTuDu) || !std::isfinite(so)
-        || so < min || so > max) {
+    if (!(duLieu >> so)) {
+        std::cout << "Loi: can nhap mot so hop le.\n";
+        return false;
+    }
+    if (duLieu >> kyTuDu) {
+        std::cout << "Loi: co ky tu thua sau so.\n";
+        return false;
+    }
+    if (!std::isfinite(so) || so < min || so > max) {
         std::cout << "Loi: nhap so tu " << min << " den " << max << ".\n";
         return false;
     }
