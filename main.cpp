@@ -1,4 +1,4 @@
-// LÊ NGUYỄN HOÀI AN (nhóm trưởng) – Menu, nhập liệu và tích hợp.
+
 #include "QuanLyGiaoHang.h"
 #include "NhapLieu.h"
 #include <iostream>
@@ -40,3 +40,4 @@ int main() {
     }
     return 0;
 }
+
