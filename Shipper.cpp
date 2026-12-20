@@ -48,13 +48,19 @@ bool DonHang::ganShipper(int ma) {
 
 // Đây là nơi duy nhất cho phép đổi trạng thái.
 bool DonHang::chuyenTrangThai(TrangThai moi, const CachTinhCuoc& cach) {
-    if (trangThai == TrangThai::Moi && moi == TrangThai::DangGiao
-        && maShipper != 0) {
+    if (moi == TrangThai::DangGiao && trangThai == TrangThai::Moi) {
+        if (maShipper == 0) {
+            std::cout << "Loi: can phan cong shipper truoc khi giao.\n";
+            return false;
+        }
         cuocChot = tinhCuoc(cach);
-    } else if (moi == TrangThai::Huy
-               && (trangThai == TrangThai::Moi || trangThai == TrangThai::DangGiao)) {
+    } else if (moi == TrangThai::DaGiao && trangThai == TrangThai::DangGiao) {
+        // Giữ nguyên cước đã chốt khi bắt đầu giao.
+    } else if (moi == TrangThai::Huy &&
+               (trangThai == TrangThai::Moi || trangThai == TrangThai::DangGiao)) {
         cuocChot = 0;
-    } else if (!(trangThai == TrangThai::DangGiao && moi == TrangThai::DaGiao)) {
+    } else {
+        std::cout << "Loi: chuyen trang thai khong hop le.\n";
         return false;
     }
 
@@ -118,13 +124,7 @@ void QuanLyGiaoHang::capNhatTrangThai() {
         return;
     }
     TrangThai trangThaiMoi = static_cast<TrangThai>(luaChon);
-    if (trangThaiMoi == TrangThai::DangGiao
-        && don->layTrangThai() == TrangThai::Moi && don->layMaShipper() == 0) {
-        std::cout << "Loi: can phan cong shipper truoc khi giao.\n";
-        return;
-    }
     if (!don->chuyenTrangThai(trangThaiMoi, *cachTinhCuoc)) {
-        std::cout << "Loi: chuyen trang thai khong hop le.\n";
         return;
     }
     std::cout << "Da cap nhat trang thai.\n";
