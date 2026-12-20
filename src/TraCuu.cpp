@@ -24,8 +24,8 @@ const char* tenTrangThai(TrangThai trangThai) {
 void DonHang::in(std::ostream& ra, const CachTinhCuoc& cach) const {
     ra << "Don " << layMa() << " | " << tenDichVu()
        << " | Trang thai: " << tenTrangThai(trangThai) << '\n'
-       << "Nguoi gui: " << thongTin.nguoiGui << '\n'
-       << "Nguoi nhan: " << thongTin.nguoiNhan << '\n'
+       << "Nguoi gui: " << thongTin.nguoiGui.thongTinHienThi() << '\n'
+       << "Nguoi nhan: " << thongTin.nguoiNhan.thongTinHienThi() << '\n'
        << "Khoi luong: " << layKhoiLuong() << " kg | Kich thuoc: "
        << thongTin.daiCm << " x " << thongTin.rongCm << " x "
        << thongTin.caoCm << " cm | Quang duong: " << layKhoangCach() << " km\n";
