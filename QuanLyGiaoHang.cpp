@@ -35,7 +35,7 @@ void QuanLyGiaoHang::taoDon() {
     }
 
     // Mã đơn tăng từ 1. Chương trình không có chức năng xóa đơn.
-    int ma = static_cast<int>(danhSachDon.size()) + 1;
+   int ma = (int)danhSachDon.size() + 1;
     ThongTinDon duLieu{ma, KhachHang(tenGui, soGui), KhachHang(tenNhan, soNhan),
                        khoiLuong, dai, rong, cao, khoangCach};
     auto don = DonHangFactory::taoDon(loai, duLieu);
