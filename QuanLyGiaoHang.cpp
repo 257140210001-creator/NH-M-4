@@ -1,6 +1,5 @@
 #include "QuanLyGiaoHang.h"
 #include "NhapLieu.h"
-#include <ostream>
 #include <iostream>
 #include <utility>
 
